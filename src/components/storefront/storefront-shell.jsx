@@ -82,7 +82,7 @@ function Header({ menu, general, products, onCartClick }) {
         scrolled ? 'bg-cream-100/95 backdrop-blur-sm border-b border-border-light' : 'bg-transparent'
       }`}>
         <div className="mx-auto max-w-full px-6 sm:px-8 lg:px-16">
-          <div className="flex h-16 sm:h-20 items-center justify-between">
+          <div className="flex h-16 sm:h-20 items-center">
             {/* Logo - Left */}
             <Link href="/" className="font-display text-2xl sm:text-3xl lg:text-4xl italic tracking-normal text-text-primary flex-shrink-0">
               {general?.store_name || 'Inspofashions'}
@@ -101,13 +101,11 @@ function Header({ menu, general, products, onCartClick }) {
               ))}
             </nav>
 
-            {/* Search & Cart - Right */}
-            <div className="flex items-center justify-end gap-6 sm:gap-8 flex-shrink-0">
-              {/* Mobile Menu Button */}
-              <button className="lg:hidden p-2 hover:scale-105 transition-transform duration-200" onClick={() => setMenuOpen(true)} aria-label="Open menu">
-                <Menu className="h-5 w-5 text-text-primary" />
-              </button>
+            {/* Spacer - Pushes icons to the right */}
+            <div className="flex-1" />
 
+            {/* Search, Cart & Menu - Right */}
+            <div className="flex items-center justify-end gap-1 sm:gap-4 flex-shrink-0 -mr-4 sm:-mr-2">
               {/* Search Icon - Mobile & Desktop */}
               <button 
                 className="p-2 hover:scale-105 transition-transform duration-200" 
@@ -129,6 +127,11 @@ function Header({ menu, general, products, onCartClick }) {
                     {totalItems > 99 ? '99+' : totalItems}
                   </span>
                 )}
+              </button>
+
+              {/* Mobile Menu Button - Far right */}
+              <button className="lg:hidden p-2 hover:scale-105 transition-transform duration-200" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+                <Menu className="h-5 w-5 text-text-primary" />
               </button>
             </div>
           </div>

@@ -10,11 +10,15 @@ export function slugify(value = '') {
 
 export function formatPrice(value) {
   const amount = Number.parseFloat(value || 0)
-  return new Intl.NumberFormat('en-IN', {
+  const formatted = new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
     maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
   }).format(amount)
+  
+  // Ensure rupee symbol is used (fallback in case of locale issues)
+  return formatted.includes('₹') ? formatted : `₹${Math.round(amount)}`
 }
 
 export function normalizePhoneNumber(value = '') {

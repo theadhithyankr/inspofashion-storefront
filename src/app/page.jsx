@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ProductGrid } from '@/components/storefront/product-grid'
 import { getStorefrontData } from '@/lib/storefront-data'
 
+// Cache for 60 seconds, then revalidate in background
 export const revalidate = 60
 
 export default async function HomePage() {
@@ -28,6 +29,7 @@ export default async function HomePage() {
           sizes="(min-width: 768px) 100vw, 0vw"
           className="hidden sm:block object-cover"
           style={{ objectPosition: 'center center' }}
+          quality={85}
         />
         
         {/* Mobile Hero Image - Portrait */}
@@ -38,6 +40,7 @@ export default async function HomePage() {
           priority 
           sizes="(max-width: 767px) 100vw, 0vw"
           className="block sm:hidden object-cover object-center"
+          quality={85}
         />
         
         {/* Subtle overlay - minimal, no harsh darkening */}
@@ -103,6 +106,7 @@ export default async function HomePage() {
                       fill
                       sizes="calc(50vw - 16px)"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      quality={80}
                     />
                   )}
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
@@ -158,6 +162,7 @@ export default async function HomePage() {
                     fill
                     sizes="(max-width: 1024px) 33vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    quality={80}
                   />
                 )}
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
@@ -188,6 +193,7 @@ export default async function HomePage() {
                   fill
                   sizes="100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  quality={80}
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
@@ -213,6 +219,7 @@ export default async function HomePage() {
                   fill
                   sizes="100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  quality={80}
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />

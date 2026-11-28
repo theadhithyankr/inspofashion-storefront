@@ -31,8 +31,7 @@ export default async function CollectionPage({ params }) {
   return (
     <main className="mx-auto max-w-[1500px] px-4 py-12 sm:px-6 lg:px-10">
       <header className="mb-10 max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6f1d1b]">Collection</p>
-        <h1 className="mt-3 font-display text-5xl text-brand-900 sm:text-7xl">{collection.name}</h1>
+        <h1 className="mt-8 font-display text-3xl sm:text-5xl text-brand-900">{collection.name}</h1>
         <p className="mt-4 text-lg leading-8 text-brand-600">{collection.description || `Explore the ${collection.name} edit.`}</p>
       </header>
       <CollectionBrowser products={products} />

@@ -12,7 +12,6 @@ function getSupabase() {
     throw new Error('Missing Supabase environment variables for storefront.')
   }
 
-  // Reuse single Supabase instance to prevent connection pooling issues
   if (!supabaseInstance) {
     supabaseInstance = createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
@@ -36,7 +35,6 @@ function getSupabase() {
 function normalizeProduct(product) {
   const images = getProductImages(product)
   
-  // Try to auto-detect colors from explicit variants, image filename mappings, image names, or tags.
   let colors = Array.isArray(product.colors) ? product.colors : []
 
   if (colors.length === 0) {
@@ -51,17 +49,13 @@ function normalizeProduct(product) {
     colors = extractColorsFromTags(product.tags)
   }
 
-  // ✅ NEW: Create variant map for efficient color lookups
-  // product_variants is the joined key returned by Supabase; fall back to product.variants for any local/mock data
   const variants = product.product_variants || product.variants || []
   const variantMap = createVariantMap(variants)
 
-  // For variant products, sold-out only when ALL variants have stock <= 0.
-  // For non-variant products, use the product-level quantity.
   const hasVariants = variants.length > 0
   const isSoldOut = hasVariants
-    ? variants.every((v) => !v || v.stock_quantity <= 0)  // all variants are out of stock
-    : Number(product.quantity || 0) === 0  // no variants; use product quantity
+    ? variants.every((v) => !v || v.stock_quantity <= 0)
+    : Number(product.quantity || 0) === 0
 
   return {
     ...product,
@@ -73,8 +67,8 @@ function normalizeProduct(product) {
     tags: Array.isArray(product.tags) ? product.tags : [],
     quantity: Number(product.quantity || 0),
     is_sold_out: isSoldOut,
-    variants,    // normalised variants array (product_variants or product.variants)
-    variantMap, // ✅ NEW: Add variant metadata map
+    variants,
+    variantMap,
   }
 }
 
@@ -85,20 +79,20 @@ function normalizeCollection(collection) {
   }
 }
 
-export const getProducts = cache(async () => {
+export const getProducts = cache(async (limit = 100) => {
   try {
     const { data, error } = await getSupabase()
       .from('products')
       .select('*, product_variants(*)', { count: 'estimated' })
       .eq('is_active', true)
       .order('created_at', { ascending: false })
+      .limit(limit)
 
     if (error) {
       console.error('Error fetching products:', error)
       throw error
     }
 
-    // Filter variants to only active ones, then deduplicate products
     const seenIds = new Set()
     const deduped = (data || [])
       .filter((product) => {
@@ -158,8 +152,9 @@ export const getSetting = cache(async (key) => {
 
 export const getStorefrontData = cache(async () => {
   try {
+    // Reduce initial product load to 50 items for homepage
     const [products, collections, hero, menu, footer, valueProps, general] = await Promise.all([
-      getProducts(),
+      getProducts(50),
       getCollections(),
       getSetting('hero_section'),
       getSetting('menu_bar'),
@@ -176,7 +171,8 @@ export const getStorefrontData = cache(async () => {
 })
 
 export async function getProductBySlug(slug) {
-  const products = await getProducts()
+  // Load more products for search/collection pages
+  const products = await getProducts(200)
   return products.find((product) => getProductSlug(product) === slug) || null
 }
 
@@ -186,7 +182,7 @@ export async function getCollectionBySlug(slug) {
 }
 
 export async function getProductsForCollection(slug) {
-  const [products, collection] = await Promise.all([getProducts(), getCollectionBySlug(slug)])
+  const [products, collection] = await Promise.all([getProducts(200), getCollectionBySlug(slug)])
   const label = collection?.name || slug
   return products.filter((product) => slugify(product.category) === slugify(label))
 }

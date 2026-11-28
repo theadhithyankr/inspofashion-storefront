@@ -225,7 +225,7 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
                   disabled={isOutOfStock}
                   aria-pressed={isActive}
                   aria-label={`${color}${isOutOfStock ? ' (out of stock)' : ''}`}
-                  className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-all ${
+                  className={`rounded-lg border px-3 py-2 text-sm font-medium transition-all ${
                     isActive
                       ? 'border-rose-400 bg-rose-50 text-rose-400'
                       : isOutOfStock
@@ -233,17 +233,6 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
                         : 'border-border-light bg-white text-text-primary hover:border-rose-250 hover:bg-rose-50'
                   }`}
                 >
-                  <span
-                    className={`relative h-7 w-7 rounded-full border ${
-                      isLightSwatch ? 'border-text-light/50' : 'border-rose-100'
-                    } shadow-xs`}
-                    style={{ backgroundColor: hex }}
-                    aria-hidden="true"
-                  >
-                    {isActive && (
-                      <span className="absolute inset-0 m-auto h-2.5 w-2.5 rounded-full bg-rose-400 shadow-sm" />
-                    )}
-                  </span>
                   <span className="flex flex-col items-start">
                     <span>{getDisplayColor(product, color)}</span>
                     {isOutOfStock && (
