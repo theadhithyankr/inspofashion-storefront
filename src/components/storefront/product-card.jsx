@@ -8,6 +8,7 @@ import { SoldOutBadge } from './sold-out-badge'
 
 export function ProductCard({ product, priority = false }) {
   const [isHovering, setIsHovering] = useState(false)
+  const [imageLoaded, setImageLoaded] = useState(false)
   const image = product.images?.[0] || product.image_url
   const secondaryImage = product.images?.[1] || null
 
@@ -18,6 +19,11 @@ export function ProductCard({ product, priority = false }) {
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
       >
+        {/* Skeleton loading state */}
+        {!imageLoaded && (
+          <div className="absolute inset-0 bg-gradient-to-r from-cream-100 via-cream-50 to-cream-100 animate-pulse z-10" />
+        )}
+
         {/* Primary image */}
         {image && (
           <Image
@@ -26,9 +32,13 @@ export function ProductCard({ product, priority = false }) {
             fill
             priority={priority}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+            quality={50}
+            placeholder="empty"
+            onLoad={() => setImageLoaded(true)}
             className={`object-cover transition-all duration-500 ${
               product.is_sold_out ? 'grayscale' : 'group-hover:scale-105'
             } ${isHovering && secondaryImage ? 'opacity-0' : 'opacity-100'}`}
+            loading={priority ? 'eager' : 'lazy'}
           />
         )}
 
@@ -40,9 +50,12 @@ export function ProductCard({ product, priority = false }) {
             fill
             priority={false}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+            quality={50}
+            placeholder="empty"
             className={`absolute inset-0 object-cover transition-all duration-500 hidden sm:block ${
               product.is_sold_out ? 'grayscale' : 'group-hover:scale-105'
             } ${isHovering ? 'opacity-100' : 'opacity-0'}`}
+            loading="lazy"
           />
         )}
 

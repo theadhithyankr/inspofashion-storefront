@@ -4,7 +4,6 @@ import { useMemo, useEffect, useState, useRef } from 'react'
 import Image from 'next/image'
 import { getProductVariantColors, getProductVariantImages } from '@/lib/format'
 import { getColorCodeWithFallback, isLightColor } from '@/lib/color-validation'
-import { preloadVariantImages } from '@/lib/image-cache'
 
 function normalizeColorForCompare(value = '') {
   return value?.toString().trim().toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -17,33 +16,18 @@ function getDisplayColor(product, color) {
 }
 
 export function ProductVariantGallery({ product, selectedColor, onColorChange }) {
-  const [preloadStatus, setPreloadStatus] = useState('idle')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
   const [imageErrors, setImageErrors] = useState(new Set())
+  const [loadedImages, setLoadedImages] = useState(new Set())
   
   const containerRef = useRef(null)
   const sliderRef = useRef(null)
   const touchStartRef = useRef(0)
   const touchEndRef = useRef(0)
 
-  useEffect(() => {
-    if (!product?.variants?.length) return
-    setPreloadStatus('loading')
-    preloadVariantImages(product.variants)
-      .then(() => setPreloadStatus('complete'))
-      .catch((error) => {
-        console.warn('[Gallery] Image preload failed:', error)
-        setPreloadStatus('error')
-      })
-  }, [product])
-
   const variantMap = useMemo(() => product.variantMap || {}, [product.variantMap])
 
-  // Prefer colors sourced directly from variantMap (i.e. real product_variants rows).
-  // Each entry in variantMap has the original color name stored under .color, so we
-  // reconstruct an ordered list from it.  Fall back to product.colors (product-level
-  // field) and then to image/tag inference only when no variants exist at all.
   const colors = useMemo(() => {
     const variantEntries = Object.values(variantMap)
     if (variantEntries.length > 0) {
@@ -65,7 +49,8 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
   useEffect(() => {
     setCurrentIndex(0)
     setIsAnimating(false)
-    setImageErrors(new Set()) // Clear errors when color changes
+    setImageErrors(new Set())
+    setLoadedImages(new Set())
   }, [activeColor])
 
   // Handle touch start
@@ -139,8 +124,13 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
                 fill
                 priority={idx === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 60vw"
+                quality={40}
+                placeholder="empty"
                 className="object-cover"
                 draggable="false"
+                onLoad={() => {
+                  setLoadedImages(prev => new Set([...prev, image]))
+                }}
                 onError={() => {
                   // Silently filter out broken images
                   setImageErrors((prev) => new Set([...prev, image]))
@@ -197,25 +187,13 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
             )}
           </div>
 
-          {preloadStatus === 'loading' && (
-            <p className="mt-2 text-xs text-text-light">Loading images...</p>
-          )}
-
           <div className="mt-4 flex flex-wrap gap-3">
             {colors.map((color) => {
               const normalizedColor = normalizeColorForCompare(color)
               const isActive = normalizedColor === normalizeColorForCompare(activeColor)
               const variant = variantMap[normalizedColor]
               
-              let hex = null
-              if (variant) {
-                hex = getColorCodeWithFallback(variant, variant.images)
-              } else {
-                hex = getColorCodeWithFallback({ color }, mappedImages)
-              }
-
               const isOutOfStock = variant?.stock <= 0
-              const isLightSwatch = isLightColor(hex)
 
               return (
                 <button

@@ -152,9 +152,9 @@ export const getSetting = cache(async (key) => {
 
 export const getStorefrontData = cache(async () => {
   try {
-    // Reduce initial product load to 50 items for homepage
+    // Reduce initial product load to 25 items for homepage (even lower for speed)
     const [products, collections, hero, menu, footer, valueProps, general] = await Promise.all([
-      getProducts(50),
+      getProducts(25),
       getCollections(),
       getSetting('hero_section'),
       getSetting('menu_bar'),

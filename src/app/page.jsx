@@ -29,7 +29,8 @@ export default async function HomePage() {
           sizes="(min-width: 768px) 100vw, 0vw"
           className="hidden sm:block object-cover"
           style={{ objectPosition: 'center center' }}
-          quality={85}
+          quality={70}
+          placeholder="empty"
         />
         
         {/* Mobile Hero Image - Portrait */}
@@ -40,7 +41,8 @@ export default async function HomePage() {
           priority 
           sizes="(max-width: 767px) 100vw, 0vw"
           className="block sm:hidden object-cover object-center"
-          quality={85}
+          quality={70}
+          placeholder="empty"
         />
         
         {/* Subtle overlay - minimal, no harsh darkening */}
