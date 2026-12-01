@@ -150,31 +150,48 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* Right - 3 featured cards */}
-            {collections.slice(0, 3).map((collection) => (
-              <Link
-                key={collection.id}
-                href={`/collections/${collection.slug}`}
-                className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
-              >
-                {collection.image_url && (
-                  <Image
-                    src={collection.image_url}
-                    alt={collection.name}
-                    fill
-                    sizes="(max-width: 1024px) 33vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    quality={80}
-                  />
-                )}
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
-                <div className="absolute inset-0 flex items-end p-4 sm:p-6">
-                  <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
-                    {collection.name}
-                  </h3>
-                </div>
-              </Link>
-            ))}
+            {/* Right - Featured collection cards */}
+            {/* Nighty Collection */}
+            <Link
+              href="/collections/nighties"
+              className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
+            >
+              <Image
+                src="/nighty.jpeg"
+                alt="Nighty Collection"
+                fill
+                sizes="(max-width: 1024px) 33vw, 25vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                quality={80}
+              />
+              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
+              <div className="absolute inset-0 flex items-end p-4 sm:p-6">
+                <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
+                  Nighty
+                </h3>
+              </div>
+            </Link>
+
+            {/* Frock Nighty Collection */}
+            <Link
+              href="/collections/frock-nighties"
+              className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
+            >
+              <Image
+                src="/frock nighty.jpeg"
+                alt="Frock Nighty Collection"
+                fill
+                sizes="(max-width: 1024px) 33vw, 25vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                quality={80}
+              />
+              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
+              <div className="absolute inset-0 flex items-end p-4 sm:p-6">
+                <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
+                  Frock Nighty
+                </h3>
+              </div>
+            </Link>
           </div>
         </div>
       </section>

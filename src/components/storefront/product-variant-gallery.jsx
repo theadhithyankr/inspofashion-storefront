@@ -3,7 +3,6 @@
 import { useMemo, useEffect, useState, useRef } from 'react'
 import Image from 'next/image'
 import { getProductVariantColors, getProductVariantImages } from '@/lib/format'
-import { getColorCodeWithFallback, isLightColor } from '@/lib/color-validation'
 
 function normalizeColorForCompare(value = '') {
   return value?.toString().trim().toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -19,7 +18,6 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
   const [imageErrors, setImageErrors] = useState(new Set())
-  const [loadedImages, setLoadedImages] = useState(new Set())
   
   const containerRef = useRef(null)
   const sliderRef = useRef(null)
@@ -50,7 +48,6 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
     setCurrentIndex(0)
     setIsAnimating(false)
     setImageErrors(new Set())
-    setLoadedImages(new Set())
   }, [activeColor])
 
   // Handle touch start
@@ -64,7 +61,7 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
     touchEndRef.current = e.changedTouches[0].screenX
   }
 
-  // Handle touch end - simple and reliable
+  // Handle touch end
   const handleTouchEnd = () => {
     if (isAnimating) return
     if (galleryImages.length <= 1) return
@@ -75,10 +72,8 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
     if (Math.abs(diff) > swipeThreshold) {
       setIsAnimating(true)
       if (diff > 0) {
-        // Swiped left - next image
         setCurrentIndex((prev) => (prev + 1) % galleryImages.length)
       } else {
-        // Swiped right - prev image
         setCurrentIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
       }
       setTimeout(() => setIsAnimating(false), 500)
@@ -124,15 +119,10 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
                 fill
                 priority={idx === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 60vw"
-                quality={40}
-                placeholder="empty"
+                quality={75}
                 className="object-cover"
                 draggable="false"
-                onLoad={() => {
-                  setLoadedImages(prev => new Set([...prev, image]))
-                }}
                 onError={() => {
-                  // Silently filter out broken images
                   setImageErrors((prev) => new Set([...prev, image]))
                 }}
               />
@@ -192,7 +182,6 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
               const normalizedColor = normalizeColorForCompare(color)
               const isActive = normalizedColor === normalizeColorForCompare(activeColor)
               const variant = variantMap[normalizedColor]
-              
               const isOutOfStock = variant?.stock <= 0
 
               return (

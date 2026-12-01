@@ -32,7 +32,7 @@ export function ProductCard({ product, priority = false }) {
             fill
             priority={priority}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-            quality={50}
+            quality={75}
             placeholder="empty"
             onLoad={() => setImageLoaded(true)}
             className={`object-cover transition-all duration-500 ${
@@ -50,7 +50,7 @@ export function ProductCard({ product, priority = false }) {
             fill
             priority={false}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-            quality={50}
+            quality={75}
             placeholder="empty"
             className={`absolute inset-0 object-cover transition-all duration-500 hidden sm:block ${
               product.is_sold_out ? 'grayscale' : 'group-hover:scale-105'
