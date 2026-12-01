@@ -97,30 +97,41 @@ export default async function HomePage() {
             
             {/* Stacked grid - 2 cards */}
             <div className="grid gap-4 grid-cols-2 auto-rows-[200px] mb-6">
-              {collections.slice(0, 2).map((collection) => (
-                <Link
-                  key={collection.id}
-                  href={`/collections/${collection.slug}`}
-                  className="group relative overflow-hidden bg-gray-200 rounded-lg"
-                >
-                  {collection.image_url && (
-                    <Image
-                      src={collection.image_url}
-                      alt={collection.name}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
-                  
-                  {/* Collection name overlay at bottom */}
-                  <div className="absolute inset-0 flex items-end p-3">
-                    <h4 className="font-display text-lg text-white font-normal uppercase tracking-[0.1em]">
-                      {collection.name}
-                    </h4>
-                  </div>
-                </Link>
-              ))}
+              {collections.slice(0, 2).map((collection, index) => {
+                // Map collections to their cover images
+                const coverImages = {
+                  0: '/nighty.jpeg',      // Nighty collection
+                  1: '/frock nighty.jpeg', // Frock Nighty collection
+                };
+                const coverImage = coverImages[index] || collection.image_url;
+                
+                return (
+                  <Link
+                    key={collection.id}
+                    href={`/collections/${collection.slug}`}
+                    className="group relative overflow-hidden bg-gray-200 rounded-lg"
+                  >
+                    {coverImage && (
+                      <Image
+                        src={coverImage}
+                        alt={collection.name}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        quality={80}
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
+                    
+                    {/* Collection name overlay at bottom */}
+                    <div className="absolute inset-0 flex items-end p-3">
+                      <h4 className="font-display text-lg text-white font-normal uppercase tracking-[0.1em]">
+                        {collection.name}
+                      </h4>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
             
             <Link
@@ -150,74 +161,40 @@ export default async function HomePage() {
               </Link>
             </div>
 
-<<<<<<< HEAD
-            {/* Right - Featured collection cards */}
-            {/* Nighty Collection */}
-            <Link
-              href="/collections/nighties"
-              className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
-            >
-              <Image
-                src="/nighty.jpeg"
-                alt="Nighty Collection"
-                fill
-                sizes="(max-width: 1024px) 33vw, 25vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                quality={80}
-              />
-              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
-              <div className="absolute inset-0 flex items-end p-4 sm:p-6">
-                <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
-                  Nighty
-                </h3>
-              </div>
-            </Link>
-
-            {/* Frock Nighty Collection */}
-            <Link
-              href="/collections/frock-nighties"
-              className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
-            >
-              <Image
-                src="/frock nighty.jpeg"
-                alt="Frock Nighty Collection"
-                fill
-                sizes="(max-width: 1024px) 33vw, 25vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                quality={80}
-              />
-              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
-              <div className="absolute inset-0 flex items-end p-4 sm:p-6">
-                <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
-                  Frock Nighty
-                </h3>
-              </div>
-            </Link>
-=======
             {/* Right - 3 featured cards */}
-            {collections.slice(0, 3).map((collection) => (
-              <Link
-                key={collection.id}
-                href={`/collections/${collection.slug}`}
-                className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
-              >
-                {collection.image_url && (
-                  <Image
-                    src={collection.image_url}
-                    alt={collection.name}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                )}
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
-                <div className="absolute inset-0 flex items-end p-4 sm:p-6">
-                  <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
-                    {collection.name}
-                  </h3>
-                </div>
-              </Link>
-            ))}
->>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
+            {collections.slice(0, 3).map((collection, index) => {
+              // Map collections to their cover images
+              const coverImages = {
+                0: '/nighty.jpeg',      // Nighty collection
+                1: '/frock nighty.jpeg', // Frock Nighty collection
+              };
+              const coverImage = coverImages[index] || collection.image_url;
+              
+              return (
+                <Link
+                  key={collection.id}
+                  href={`/collections/${collection.slug}`}
+                  className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
+                >
+                  {coverImage && (
+                    <Image
+                      src={coverImage}
+                      alt={collection.name}
+                      fill
+                      sizes="(max-width: 1024px) 33vw, 25vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      quality={80}
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
+                  <div className="absolute inset-0 flex items-end p-4 sm:p-6">
+                    <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
+                      {collection.name}
+                    </h3>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -225,26 +202,24 @@ export default async function HomePage() {
       {/* New Arrivals & Best Sellers Section */}
       <section className="bg-white py-12 sm:py-20 lg:py-28">
         <div className="container-wide">
-          <div className="grid gap-4 sm:gap-8 grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 auto-rows-[240px] sm:auto-rows-[380px] lg:auto-rows-[480px]">
+          <div className="grid gap-4 sm:gap-8 grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 auto-rows-[180px] sm:auto-rows-[380px] lg:auto-rows-[480px]">
             {/* New Arrivals */}
             <Link
               href="/search?sort=newest"
               className="group relative overflow-hidden bg-gray-200 rounded-lg"
             >
-              {newArrivals[0]?.images?.[0] && (
-                <Image
-                  src={newArrivals[0].images[0]}
-                  alt="New Arrivals"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              )}
+              <Image
+                src="/New arrivals.png"
+                alt="New Arrivals"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-2">
-                <h3 className="font-display text-lg sm:text-5xl text-white font-normal uppercase tracking-[0.05em]">
+                <h3 className="font-display text-sm sm:text-5xl text-white font-normal uppercase tracking-[0.05em]">
                   New Arrivals
                 </h3>
-                <button className="mt-3 sm:mt-8 px-3 sm:px-6 py-1.5 sm:py-2.5 bg-white text-text-primary font-bold text-xs uppercase tracking-[0.18em] hover:bg-ivory-100 transition-all pointer-events-none rounded-md">
+                <button className="mt-2 sm:mt-8 px-2 sm:px-6 py-1 sm:py-2.5 bg-white text-text-primary font-bold text-xs uppercase tracking-[0.18em] hover:bg-ivory-100 transition-all pointer-events-none rounded-md">
                   Shop Now
                 </button>
               </div>
@@ -255,20 +230,18 @@ export default async function HomePage() {
               href="/search?sort=popular"
               className="group relative overflow-hidden bg-gray-200 rounded-lg"
             >
-              {featured[featured.length - 1]?.images?.[0] && (
-                <Image
-                  src={featured[featured.length - 1].images[0]}
-                  alt="Best Sellers"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              )}
+              <Image
+                src="/Best seller.png"
+                alt="Best Sellers"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-2">
-                <h3 className="font-display text-lg sm:text-5xl text-white font-normal uppercase tracking-[0.05em]">
+                <h3 className="font-display text-sm sm:text-5xl text-white font-normal uppercase tracking-[0.05em]">
                   Best Sellers
                 </h3>
-                <button className="mt-3 sm:mt-8 px-3 sm:px-6 py-1.5 sm:py-2.5 bg-white text-text-primary font-bold text-xs uppercase tracking-[0.18em] hover:bg-ivory-100 transition-all pointer-events-none rounded-md">
+                <button className="mt-2 sm:mt-8 px-2 sm:px-6 py-1 sm:py-2.5 bg-white text-text-primary font-bold text-xs uppercase tracking-[0.18em] hover:bg-ivory-100 transition-all pointer-events-none rounded-md">
                   Shop Now
                 </button>
               </div>

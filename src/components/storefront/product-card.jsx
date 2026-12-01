@@ -32,14 +32,6 @@ export function ProductCard({ product, eager = false }) {
             src={image}
             alt={product.title}
             fill
-<<<<<<< HEAD
-            priority={priority}
-            sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-            quality={75}
-            placeholder="empty"
-            onLoad={() => setImageLoaded(true)}
-=======
->>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
             className={`object-cover transition-all duration-500 ${
               product.is_sold_out ? 'grayscale' : 'group-hover:scale-105'
             } ${showAlternate ? 'opacity-0' : 'opacity-100'}`}
@@ -53,16 +45,8 @@ export function ProductCard({ product, eager = false }) {
             src={secondaryImage}
             alt={image ? '' : product.title}
             fill
-<<<<<<< HEAD
-            priority={false}
-            sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-            quality={75}
-            placeholder="empty"
-            className={`absolute inset-0 object-cover transition-all duration-500 hidden sm:block ${
-=======
             onLoad={() => setLoadedAlternate(secondaryImage)}
             className={`absolute inset-0 object-cover transition-all duration-500 ${
->>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
               product.is_sold_out ? 'grayscale' : 'group-hover:scale-105'
             } ${showAlternate ? 'opacity-100' : 'opacity-0'}`}
             loading="eager"
