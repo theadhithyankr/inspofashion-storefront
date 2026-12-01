@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useEffect, useState, useRef } from 'react'
+import { useMemo, useState, useRef } from 'react'
 import Image from 'next/image'
 import { getProductVariantColors, getProductVariantImages } from '@/lib/format'
 
@@ -37,11 +37,20 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
   }, [variantMap, product])
 
   const activeColor = colors.find((color) => normalizeColorForCompare(color) === normalizeColorForCompare(selectedColor)) || colors[0] || ''
+  const [galleryColor, setGalleryColor] = useState(activeColor)
+  if (galleryColor !== activeColor) {
+    setGalleryColor(activeColor)
+    setCurrentIndex(0)
+    setIsAnimating(false)
+    setImageErrors(new Set())
+  }
+
   const mappedImages = activeColor ? getProductVariantImages(product, activeColor) : []
   const allImages = mappedImages.length > 0 ? mappedImages : product.images || []
   
   // Filter out images that have errored
   const galleryImages = allImages.filter((img) => !imageErrors.has(img))
+<<<<<<< HEAD
 
   // Reset when color changes
   useEffect(() => {
@@ -49,6 +58,9 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
     setIsAnimating(false)
     setImageErrors(new Set())
   }, [activeColor])
+=======
+  const visibleIndex = Math.min(currentIndex, Math.max(0, galleryImages.length - 1))
+>>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
 
   // Handle touch start
   const handleTouchStart = (e) => {
@@ -72,9 +84,17 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
     if (Math.abs(diff) > swipeThreshold) {
       setIsAnimating(true)
       if (diff > 0) {
+<<<<<<< HEAD
         setCurrentIndex((prev) => (prev + 1) % galleryImages.length)
       } else {
         setCurrentIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
+=======
+        // Swiped left - next image
+        setCurrentIndex((visibleIndex + 1) % galleryImages.length)
+      } else {
+        // Swiped right - prev image
+        setCurrentIndex((visibleIndex - 1 + galleryImages.length) % galleryImages.length)
+>>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
       }
       setTimeout(() => setIsAnimating(false), 500)
     }
@@ -105,21 +125,26 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
           ref={sliderRef}
           className="flex h-full w-full transition-transform duration-500 ease-out"
           style={{
-            transform: `translateX(-${currentIndex * 100}%)`,
+            transform: `translateX(-${visibleIndex * 100}%)`,
           }}
         >
           {galleryImages.map((image, idx) => (
             <div
-              key={`${activeColor}-${idx}`}
+              key={`${image}-${idx}`}
               className="relative w-full h-full flex-shrink-0 flex items-center justify-center bg-cream-100"
             >
               <Image
                 src={image}
                 alt={`${product.title} - image ${idx + 1}`}
                 fill
+<<<<<<< HEAD
                 priority={idx === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 60vw"
                 quality={75}
+=======
+                loading={idx === visibleIndex ? 'eager' : 'lazy'}
+                fetchPriority={idx === visibleIndex ? 'high' : 'low'}
+>>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
                 className="object-cover"
                 draggable="false"
                 onError={() => {
@@ -133,7 +158,7 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
         {/* Counter */}
         {galleryImages.length > 1 && (
           <div className="absolute bottom-4 left-4 z-20 bg-black/50 backdrop-blur-sm text-white px-3 py-1.5 rounded text-xs sm:text-sm font-medium">
-            {currentIndex + 1}/{galleryImages.length}
+            {visibleIndex + 1}/{galleryImages.length}
           </div>
         )}
 
@@ -151,7 +176,7 @@ export function ProductVariantGallery({ product, selectedColor, onColorChange })
                   }
                 }}
                 className={`transition-all duration-300 rounded-full h-2 ${
-                  idx === currentIndex
+                  idx === visibleIndex
                     ? 'w-8 bg-white'
                     : 'w-2 bg-white/60 hover:bg-white/80'
                 }`}

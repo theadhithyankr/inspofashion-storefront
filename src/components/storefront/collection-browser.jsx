@@ -52,15 +52,10 @@ export function CollectionBrowser({ products }) {
         <p className="text-sm text-brand-500">{filtered.length} pieces</p>
       </div>
 
-      <div className="hidden gap-10 lg:grid lg:grid-cols-[240px_1fr]">
-        <aside className="lg:block">{controls}</aside>
-        <ProductGrid products={filtered} priorityCount={4} />
-      </div>
-
-      {/* Mobile view with fixed filter bar */}
-      <div className="lg:hidden">
+      <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
+        <aside className="hidden lg:block">{controls}</aside>
         {/* Fixed filter bar at top */}
-        <div className="sticky top-0 z-40 border-b border-brand-200 bg-white">
+        <div className="sticky top-0 z-40 border-b border-brand-200 bg-white lg:hidden">
           <div className="flex items-center justify-between gap-2 px-4 py-3">
             <p className="text-xs font-semibold text-brand-500">{filtered.length} pieces</p>
             <button 
@@ -115,7 +110,7 @@ export function CollectionBrowser({ products }) {
         </div>
 
         {/* Products grid */}
-        <ProductGrid products={filtered} priorityCount={4} />
+        <ProductGrid products={filtered} eagerCount={2} />
       </div>
     </div>
   )

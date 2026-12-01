@@ -6,56 +6,66 @@ import { useState } from 'react'
 import { formatPrice } from '@/lib/format'
 import { SoldOutBadge } from './sold-out-badge'
 
-export function ProductCard({ product, priority = false }) {
+export function ProductCard({ product, eager = false }) {
   const [isHovering, setIsHovering] = useState(false)
-  const [imageLoaded, setImageLoaded] = useState(false)
+  const [requestedAlternate, setRequestedAlternate] = useState(null)
+  const [loadedAlternate, setLoadedAlternate] = useState(null)
   const image = product.images?.[0] || product.image_url
   const secondaryImage = product.images?.[1] || null
+  const showAlternate = isHovering && secondaryImage && loadedAlternate === secondaryImage
 
   return (
     <Link href={`/products/${product.slug}`} className="group block">
       <div 
         className="relative aspect-[3/4] overflow-hidden bg-cream-100 mb-4 rounded-lg"
-        onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === 'mouse' && secondaryImage) {
+            setRequestedAlternate(secondaryImage)
+            setIsHovering(true)
+          }
+        }}
+        onPointerLeave={() => setIsHovering(false)}
       >
-        {/* Skeleton loading state */}
-        {!imageLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-r from-cream-100 via-cream-50 to-cream-100 animate-pulse z-10" />
-        )}
-
         {/* Primary image */}
         {image && (
           <Image
             src={image}
             alt={product.title}
             fill
+<<<<<<< HEAD
             priority={priority}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
             quality={75}
             placeholder="empty"
             onLoad={() => setImageLoaded(true)}
+=======
+>>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
             className={`object-cover transition-all duration-500 ${
               product.is_sold_out ? 'grayscale' : 'group-hover:scale-105'
-            } ${isHovering && secondaryImage ? 'opacity-0' : 'opacity-100'}`}
-            loading={priority ? 'eager' : 'lazy'}
+            } ${showAlternate ? 'opacity-0' : 'opacity-100'}`}
+            loading={eager ? 'eager' : 'lazy'}
           />
         )}
 
         {/* Secondary image on hover */}
-        {secondaryImage && (
+        {secondaryImage && requestedAlternate === secondaryImage && (
           <Image
             src={secondaryImage}
-            alt={`${product.title} - alternate view`}
+            alt={image ? '' : product.title}
             fill
+<<<<<<< HEAD
             priority={false}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
             quality={75}
             placeholder="empty"
             className={`absolute inset-0 object-cover transition-all duration-500 hidden sm:block ${
+=======
+            onLoad={() => setLoadedAlternate(secondaryImage)}
+            className={`absolute inset-0 object-cover transition-all duration-500 ${
+>>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
               product.is_sold_out ? 'grayscale' : 'group-hover:scale-105'
-            } ${isHovering ? 'opacity-100' : 'opacity-0'}`}
-            loading="lazy"
+            } ${showAlternate ? 'opacity-100' : 'opacity-0'}`}
+            loading="eager"
           />
         )}
 

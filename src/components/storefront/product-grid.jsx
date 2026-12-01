@@ -1,6 +1,6 @@
 import { ProductCard } from './product-card'
 
-export function ProductGrid({ products, priorityCount = 0 }) {
+export function ProductGrid({ products, eagerCount = 0 }) {
   if (!products.length) {
     return (
       <div className="border border-border-light rounded-lg px-8 py-24 text-center bg-cream-50">
@@ -13,7 +13,7 @@ export function ProductGrid({ products, priorityCount = 0 }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4 lg:gap-8">
       {products.map((product, index) => (
-        <ProductCard key={product.id} product={product} priority={index < priorityCount} />
+        <ProductCard key={product.id} product={product} eager={index < eagerCount} />
       ))}
     </div>
   )

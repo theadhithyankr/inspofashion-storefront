@@ -1,12 +1,3 @@
-const supabaseHost = (() => {
-  try {
-    const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-    return url ? new URL(url).hostname : '*.supabase.co'
-  } catch {
-    return '*.supabase.co'
-  }
-})()
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: ['192.168.1.3'],
@@ -14,6 +5,7 @@ const nextConfig = {
     root: process.cwd(),
   },
   images: {
+<<<<<<< HEAD
     remotePatterns: [
       {
         protocol: 'https',
@@ -34,6 +26,10 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     unoptimized: false, // Keep optimization enabled
+=======
+    // Catalog images are served by their source CDN. The homepage hero has static variants.
+    unoptimized: true,
+>>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
   },
   async headers() {
     return [
@@ -49,18 +45,10 @@ const nextConfig = {
           },
         ],
       },
-      // Aggressive cache for images
       {
-        source: '/:path*(svg|jpg|jpeg|png|gif|webp|avif)(.svg)?',
+        source: '/images/:asset(home-hero-.*)',
         headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      // Cache static assets
-      {
-        source: '/public/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
         ],
       },
     ]
@@ -68,8 +56,6 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
-  // Optimize JavaScript bundle
-  swcMinify: true,
 }
 
 export default nextConfig

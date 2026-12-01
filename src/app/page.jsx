@@ -6,6 +6,9 @@ import { getStorefrontData } from '@/lib/storefront-data'
 // Cache for 60 seconds, then revalidate in background
 export const revalidate = 60
 
+// These static variants match the current uploaded banner. A new admin upload uses its own URL.
+const bundledDesktopHero = 'https://jqlwemunvpuubmyclluk.supabase.co/storage/v1/object/public/product-images/store-assets/0.9789543380683279.png'
+
 export default async function HomePage() {
   const { products, collections, hero } = await getStorefrontData()
   const featured = products.filter((product) => product.is_featured).slice(0, 8)
@@ -20,30 +23,29 @@ export default async function HomePage() {
     <main>
       {/* Hero Section - Refined Nightwear Brand */}
       <section className="relative w-full h-[90vh] sm:h-screen overflow-hidden bg-ivory-100">
-        {/* Desktop Hero Image - Landscape */}
-        <Image 
-          src={heroImage} 
-          alt="Inspo Fashions nightwear collection" 
-          fill 
-          priority 
-          sizes="(min-width: 768px) 100vw, 0vw"
-          className="hidden sm:block object-cover"
-          style={{ objectPosition: 'center center' }}
-          quality={70}
-          placeholder="empty"
-        />
-        
-        {/* Mobile Hero Image - Portrait */}
-        <Image 
-          src="/mobile hero image.png" 
-          alt="Inspo Fashions nightwear collection" 
-          fill 
-          priority 
-          sizes="(max-width: 767px) 100vw, 0vw"
-          className="block sm:hidden object-cover object-center"
-          quality={70}
-          placeholder="empty"
-        />
+        <picture>
+          <source
+            media="(width < 640px)"
+            sizes="100vw"
+            srcSet="/images/home-hero-mobile-640.webp 640w, /images/home-hero-mobile-1024.webp 1024w"
+            type="image/webp"
+          />
+          {heroImage === bundledDesktopHero && (
+            <source
+              sizes="100vw"
+              srcSet="/images/home-hero-desktop-1024.webp 1024w, /images/home-hero-desktop-1536.webp 1536w"
+              type="image/webp"
+            />
+          )}
+          <Image
+            src={heroImage}
+            alt="Inspo Fashions nightwear collection"
+            fill
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover object-center"
+          />
+        </picture>
         
         {/* Subtle overlay - minimal, no harsh darkening */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-cream-100/40" />
@@ -106,9 +108,7 @@ export default async function HomePage() {
                       src={collection.image_url}
                       alt={collection.name}
                       fill
-                      sizes="calc(50vw - 16px)"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      quality={80}
                     />
                   )}
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
@@ -150,6 +150,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
+<<<<<<< HEAD
             {/* Right - Featured collection cards */}
             {/* Nighty Collection */}
             <Link
@@ -192,6 +193,31 @@ export default async function HomePage() {
                 </h3>
               </div>
             </Link>
+=======
+            {/* Right - 3 featured cards */}
+            {collections.slice(0, 3).map((collection) => (
+              <Link
+                key={collection.id}
+                href={`/collections/${collection.slug}`}
+                className="group relative overflow-hidden bg-gray-200 aspect-[3/4]"
+              >
+                {collection.image_url && (
+                  <Image
+                    src={collection.image_url}
+                    alt={collection.name}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
+                <div className="absolute inset-0 flex items-end p-4 sm:p-6">
+                  <h3 className="font-display text-xl sm:text-2xl text-white font-normal uppercase tracking-[0.1em]">
+                    {collection.name}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+>>>>>>> 7da3b2f (Fix storefront image delivery without Vercel optimization)
           </div>
         </div>
       </section>
@@ -210,9 +236,7 @@ export default async function HomePage() {
                   src={newArrivals[0].images[0]}
                   alt="New Arrivals"
                   fill
-                  sizes="100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  quality={80}
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
@@ -236,9 +260,7 @@ export default async function HomePage() {
                   src={featured[featured.length - 1].images[0]}
                   alt="Best Sellers"
                   fill
-                  sizes="100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  quality={80}
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
@@ -264,7 +286,7 @@ export default async function HomePage() {
               Featured Styles
             </h2>
           </div>
-          <ProductGrid products={featured} priorityCount={4} />
+          <ProductGrid products={featured} />
         </div>
       </section>
     </main>

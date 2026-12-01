@@ -101,7 +101,7 @@ export function CartDrawer({ isOpen, onClose, whatsappNumber }) {
                   {items.map((item) => (
                     <div key={item.id} className="flex gap-4 pb-6 border-b border-border-light last:border-b-0">
                       <div className="relative h-28 w-20 flex-none overflow-hidden bg-cream-100 rounded-lg">
-                        {item.imageUrl && <Image src={item.imageUrl} alt={item.title} fill sizes="80px" className="object-cover" />}
+                        {item.imageUrl && <Image src={item.imageUrl} alt={item.title} fill className="object-cover" />}
                       </div>
                       <div className="min-w-0 flex-1">
                         <Link href={`/products/${item.slug}`} onClick={onClose} className="text-sm font-medium text-text-primary hover:text-rose-400 transition-colors">
